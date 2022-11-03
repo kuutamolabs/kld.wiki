@@ -1,4 +1,5 @@
-### High Availability taken from [https://github.com/lightningdevkit/rust-lightning/wiki/High-Availability](https://github.com/lightningdevkit/rust-lightning/wiki/High-Availability)
+### High Availability 
+Copied from [https://github.com/lightningdevkit/rust-lightning/wiki/High-Availability](https://github.com/lightningdevkit/rust-lightning/wiki/High-Availability)
 Dev Random edited this page on 16 Jan 2021
 Initial thoughts about high availability (original author @devrandom).
 
