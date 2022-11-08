@@ -1,0 +1,1 @@
+Embedded graph database - [cozodb](https://github.com/cozodb/cozo)
