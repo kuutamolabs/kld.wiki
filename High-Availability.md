@@ -37,3 +37,26 @@ nodes to know when the full payment has been received (and the preimage can be r
 significantly compromising on our safety guarantees. I.e., if we expose the ability for the user
 to tell LDK when the preimage can be released, we open ourselves to attacks where the preimage
 is released too early.
+
+### PhantomKeysManager
+Similar to [`KeysManager`], but allows the node using this struct to receive phantom node
+payments.
+
+A phantom node payment is a payment made to a phantom invoice, which is an invoice that can be
+paid to one of multiple nodes. This works because we encode the invoice route hints such that
+LDK will recognize an incoming payment as destined for a phantom node, and collect the payment
+itself without ever needing to forward to this fake node.
+
+Phantom node payments are useful for load balancing between multiple LDK nodes. They also                                                                              
+provide some fault tolerance, because payers will automatically retry paying other provided
+nodes in the case that one node goes down.
+
+Note that multi-path payments are not supported in phantom invoices for security reasons.
+In the hypothetical case that we did support MPP phantom payments, there would be no way for
+nodes to know when the full payment has been received (and the preimage can be released) without
+significantly compromising on our safety guarantees. I.e., if we expose the ability for the user
+to tell LDK when the preimage can be released, we open ourselves to attacks where the preimage
+is released too early.
+
+Switching between this struct and [`KeysManager`] will invalidate any previously issued
+invoices and attempts to pay previous invoices will fail.
